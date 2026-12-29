@@ -26,6 +26,7 @@ export default defineConfig({
     open: true, // 自动打开浏览器
     proxy: {
       // 配置跨域代理
+      '/ws': { target: 'ws://127.0.0.1:8000', ws: true },
       '/api': {
         target: 'http://127.0.0.1:8000',
         changeOrigin: true,

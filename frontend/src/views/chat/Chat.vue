@@ -94,17 +94,18 @@ onMounted(async () => {
   const sortedIds = rawIds.sort((a, b) => a - b) 
   const roomName = `${sortedIds[0]}_${sortedIds[1]}`
   
-  console.log('DEBUG: 我的ID:', myId.value, '对方ID:', targetId, '计算出的房间名:', roomName)
-  
-  socket = new WebSocket(`ws://127.0.0.1:8000/ws/chat/${roomName}/`)
-
+  const protocol = location.protocol === 'https:' ? 'wss' : 'ws'
+  socket = new WebSocket(`${protocol}://${location.host}/ws/chat/${roomName}/`)
   socket.onopen = () => {
-    status.value = 'connected'
-    console.log('WebSocket已连接')
+    socket.send(JSON.stringify({ token: localStorage.getItem('token') }))
   }
 
   socket.onmessage = (event) => {
     const data = JSON.parse(event.data)
+    if (data.type === 'ready') {
+      status.value = 'connected'
+      return
+    }
     // 将新消息推入列表
     messages.value.push({
       id: Date.now(),
@@ -130,9 +131,7 @@ const sendMessage = () => {
 
   // 发送json字符串
   socket.send(JSON.stringify({
-    message: inputMsg.value,
-    sender_id: myId.value,
-    receiver_id: targetId
+    message: inputMsg.value
   }))
 
   inputMsg.value = ''
@@ -144,7 +143,7 @@ onUnmounted(() => {
 })
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .chat-container { max-width: 800px; margin: 20px auto; }
 .chat-box { height: 600px; display: flex; flex-direction: column; }
 .header { display: flex; justify-content: space-between; align-items: center; }

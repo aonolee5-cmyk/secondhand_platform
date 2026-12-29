@@ -23,7 +23,6 @@ backend/__pycache__/
 *$py.class
 backend/db.sqlite3
 backend/media/
-# 如果你想保护数据库密码，把 .env 也加进去，但毕设演示为了方便可以不加
 # backend/.env 
 
 # --- 其他 ---

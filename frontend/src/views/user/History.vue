@@ -81,7 +81,7 @@ const formatDate = (d) => new Date(d).toLocaleString()
 onMounted(loadHistory)
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .prod-item { display: flex; align-items: center; cursor: pointer;
   .thumb { width: 60px; height: 60px; border-radius: 4px; margin-right: 15px; }
   .title { font-weight: bold; margin: 0; }

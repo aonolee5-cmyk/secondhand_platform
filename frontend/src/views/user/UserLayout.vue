@@ -43,7 +43,7 @@
   </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .user-center-container {
   max-width: 1200px;
   margin: 20px auto;
@@ -61,6 +61,6 @@
   background: #fff;
   border-radius: 12px;
   box-shadow: 0 2px 12px 0 rgba(0,0,0,0.05);
-  padding: 0; // 内部由具体页面填充
+  padding: 0;
 }
 </style>

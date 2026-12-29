@@ -132,7 +132,7 @@ const handleLogin = () => {
 
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .login-container {
   display: flex;
   justify-content: center;

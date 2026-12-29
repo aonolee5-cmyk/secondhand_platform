@@ -2,11 +2,10 @@
   <div class="audit-container">
     <el-tabs v-model="activeTab" @tab-change="loadProducts">
       <el-tab-pane label="待初审商品" name="audit" />
-      <el-tab-pane label="被举报商品" name="reported" /> <!-- 🚀 新增维度 -->
+      <el-tab-pane label="被举报商品" name="reported" />
     </el-tabs>
 
     <el-table :data="products" style="width: 100%">
-      <!-- 🚀 核心设计：展开行展示举报详情 -->
       <el-table-column type="expand">
         <template #default="props">
           <div class="report-detail-box">
@@ -58,8 +57,6 @@ const activeTab = ref('audit')
 const products = ref([])
 
 const loadProducts = async () => {
-  // 如果是“被举报商品”页，逻辑可以改为：请求所有含有 report 的商品
-  // 这里简化处理：依然请求列表，后端逻辑会根据状态返回
   const res = await request({ 
     url: '/goods/list/', 
     method: 'get', 

@@ -115,7 +115,7 @@ const simulatePayment = async () => {
 }
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .alipay-simulator {
   min-height: 90vh;
   display: flex;

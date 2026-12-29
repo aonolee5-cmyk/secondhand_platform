@@ -3,7 +3,6 @@ from rest_framework import permissions
 
 class IsOperationalManager(permissions.BasePermission):
     """
-    【等级 1：运营客服/普通管理员】
     只要 is_staff 为 True，就有权访问。
     适用于：商品审核、纠纷仲裁、实名核验。
     """

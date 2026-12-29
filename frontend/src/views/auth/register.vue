@@ -112,7 +112,7 @@ const handleRegister = () => {
 }
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .auth-container {
   display: flex;
   justify-content: center;

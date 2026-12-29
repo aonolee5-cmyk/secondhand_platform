@@ -100,7 +100,7 @@ const goToCheckout = async (item) => {
   }
 }
 
-// 核心：确认下单并执行跳转
+// 确认下单并执行跳转
 const confirmOrder = async () => {
   const chosenAddress = addressList.value.find(a => a.id === selectedAddressId.value)
   

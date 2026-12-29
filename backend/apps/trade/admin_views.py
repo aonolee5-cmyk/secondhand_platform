@@ -3,6 +3,7 @@ from rest_framework import viewsets, permissions, status
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.decorators import action
+from django.db import transaction
 from django.db.models import Sum, Count
 from django.db.models.functions import TruncDay
 from datetime import datetime, timedelta
@@ -12,10 +13,9 @@ from .serializers import OrderSerializer
 from rest_framework.permissions import IsAdminUser
 
 # 订单管理与仲裁类
-class AdminOrderViewSet(viewsets.ModelViewSet):
+class AdminOrderViewSet(viewsets.ReadOnlyModelViewSet):
     """
-    企业级后台：全站订单管理与仲裁
-    逻辑：只有进入 'arbitrating' 阶段的订单才允许管理员介入
+    只有进入 'arbitrating' 阶段的订单才允许管理员介入
     """
     queryset = Order.objects.all().order_by('-create_time')
     serializer_class = OrderSerializer
@@ -23,20 +23,20 @@ class AdminOrderViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         """
-        🚀 核心修正：
-        1. 默认情况下，管理员列表只显示状态为 'arbitrating' (客服介入中) 的订单。
-        2. 这种设计确保了买卖双方优先自行协商（dispute阶段），只有协商失败提请仲裁，后台才会受理。
+        默认情况下，管理员列表只显示状态为 'arbitrating' (客服介入中) 的订单。
         """
+        if self.action == 'arbitrate':
+            return Order.objects.select_for_update()
         status_filter = self.request.query_params.get('status')
         
         if status_filter:
-            # 如果前端传了特定状态（如查看已关闭的单子），则按需过滤
             return Order.objects.filter(status=status_filter).order_by('-create_time')
         
         # 默认只看待处理的仲裁单
         return Order.objects.filter(status='arbitrating').order_by('-create_time')
 
     @action(detail=True, methods=['post'])
+    @transaction.atomic
     def arbitrate(self, request, pk=None):
         """
         执行人工仲裁判决
@@ -53,9 +53,7 @@ class AdminOrderViewSet(viewsets.ModelViewSet):
             order.status = 'closed'
             order.save()
             # 商品回滚，重新进入市场
-            p = order.product
-            p.status = 'onsale'
-            p.save()
+            Product.objects.filter(pk=order.product_id, status='locked').update(status='onsale')
             return Response({'detail': '仲裁成功：已判定退款，商品已重新上架'})
             
         elif decision == 'pay_seller':

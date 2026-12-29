@@ -249,7 +249,7 @@ onMounted(() => {
 </script>
 
 
-<style scoped lang="scss">
+<style scoped>
 .admin-dashboard { padding: 20px; background-color: #f0f2f5; min-height: 100vh; }
 .stat-card { position: relative; padding: 5px; .value { font-size: 24px; font-weight: bold; margin: 10px 0; } .card-icon { position: absolute; right: 20px; top: 20px; font-size: 45px; opacity: 0.1; } .footer { font-size: 12px; color: #999; } }
 .audit-panel { max-height: 65vh; overflow-y: auto; .audit-section { margin-top: 20px; h4 { border-left: 4px solid #409eff; padding-left: 10px; margin-bottom: 10px; } .desc-content { background: #f8f9fa; padding: 15px; border-radius: 4px; white-space: pre-wrap; } .img-grid { display: flex; flex-wrap: wrap; gap: 10px; .preview-img { width: 120px; height: 120px; border-radius: 4px; border: 1px solid #eee; } } } }

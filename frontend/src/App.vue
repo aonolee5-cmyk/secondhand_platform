@@ -263,7 +263,7 @@ watch(() => route.path, (newPath) => {
 }, { immediate: true })
 </script>
 
-<style lang="scss">
+<style>
 body {
   margin: 0;
   padding: 0;
@@ -334,7 +334,7 @@ body {
   max-width: 500px;
   min-width: 200px;
   margin: 0 40px;
-  .search-input :deep(.el-input-group__append) {
+  .search-input .el-input-group__append {
     background-color: #409EFF;
     color: white;
     border: none;
@@ -425,7 +425,7 @@ body {
   .footer-links { margin-top: 15px; span { cursor: pointer; margin: 0 10px; &:hover { color: #409EFF; } } }
 }
 
-:deep(.el-dropdown__popper) {
+.el-dropdown__popper {
   border: none !important; box-shadow: none !important; background: transparent !important;
   .el-scrollbar { background: transparent !important; }
   .el-dropdown-menu { background: transparent !important; padding: 0 !important; }

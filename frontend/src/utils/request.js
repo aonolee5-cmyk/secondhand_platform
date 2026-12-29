@@ -65,7 +65,6 @@ service.interceptors.response.use(
         } catch (refreshError) {
           requestsQueue = []
           localStorage.clear()
-          // 加上标记防止循环跳转
           if (!window.location.pathname.includes('/login')) {
             window.location.href = '/login'
           }
@@ -85,7 +84,7 @@ service.interceptors.response.use(
 )
 
 /**
- * 核心：通用错误提示处理
+ * 通用错误提示处理
  */
 function handleGeneralError(error) {
   if (isRefreshing) return Promise.reject(error)

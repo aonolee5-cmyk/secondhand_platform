@@ -305,10 +305,9 @@ const handleAddToCart = async () => {
 }
 
 // 最终确认下单
-// 修改 src/views/goods/Detail.vue 中的 confirmOrder 函数
+
 
 const confirmOrder = async () => {
-  // 1. 🚀 使用 == 替代 ===，防止 String 和 Number 类型冲突
   const chosenAddress = addressList.value.find(a => a.id == selectedAddressId.value)
   
   // 2. 严格拦截：如果没选地址或商品信息没加载完
@@ -335,14 +334,11 @@ const confirmOrder = async () => {
     }
   }
 
-  // 🔍 DEBUG：这是解决 400 错误的关键。
-  // 请在浏览器控制台查看这个打印，确保 product_id 和 address 都有值
-  console.log('🚀 准备发送下单数据:', orderData)
+  console.log(' 准备发送下单数据:', orderData)
 
   try {
     const res = await createOrder(orderData)
     
-    // 根据你之前的控制台截图，id 直接在 res 根目录
     const orderId = res.id 
     
     if (orderId) {

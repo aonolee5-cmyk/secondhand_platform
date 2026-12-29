@@ -197,7 +197,7 @@ const handleDelete = (row) => {
 onMounted(fetchCategories)
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .card-header {
   display: flex;
   justify-content: space-between;

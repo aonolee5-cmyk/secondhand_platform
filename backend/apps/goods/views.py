@@ -5,7 +5,7 @@ from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from .models import Category, Product,SensitiveWord, BrowsingHistory
 from .serializers import CategorySerializer, ProductSerializer, BrowsingHistorySerializer
-from rest_framework.exceptions import ValidationError
+from rest_framework.exceptions import ValidationError, PermissionDenied
 from .utils import DFAFilter
 from rest_framework import filters
 from django_filters.rest_framework import DjangoFilterBackend
@@ -27,6 +27,16 @@ class ProductViewSet(viewsets.ModelViewSet):
     serializer_class = ProductSerializer
     # 设置游客只读，登录可操作
     permission_classes = [IsAuthenticatedOrReadOnly]
+    def get_object(self):
+        product = super().get_object()
+        user = self.request.user
+        if not user.is_staff and product.owner_id != user.pk:
+            if self.action != 'retrieve' or product.status != 'onsale':
+                raise PermissionDenied('无权操作此商品')
+        if self.action in ('update', 'partial_update', 'destroy', 'change_status'):
+            if product.status == 'locked':
+                raise ValidationError('交易中的商品无法修改或删除')
+        return product
     filter_backends = [filters.SearchFilter, DjangoFilterBackend, filters.OrderingFilter]
     search_fields = ['title', 'desc']
     filterset_fields = {'category':['exact'],
@@ -87,8 +97,8 @@ class ProductViewSet(viewsets.ModelViewSet):
         if instance.status == 'banned' and not user.is_staff:
             raise ValidationError({'detail': '该物品已被封禁，无法进行操作！'})
 
-        if instance.staus == 'audit' and user.is_staff:
-           raise ValidationError({'detail': '审核中，请勿重复操作！如需修改请先撤回申请。'}) 
+        if instance.status == 'audit' and not user.is_staff:
+            raise ValidationError('审核中，请先撤回申请')
          
         
         if not user.is_staff:

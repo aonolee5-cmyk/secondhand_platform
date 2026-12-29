@@ -87,7 +87,7 @@
         <el-card class="product-item" :body-style="{ padding: '0px' }" @click="$router.push(`/product/${item.id}`)">
           <div class="image-wrapper">
             <el-image 
-              :src="item.images[0].startsWith('http') ?  item.images[0] : 'http://127.0.0.1:8000' + item.images[0]"
+              :src="!item.images?.length ? '' : item.images[0].startsWith('http') ?  item.images[0] : 'http://127.0.0.1:8000' + item.images[0]"
               fit="cover" 
               class="image"
             />
@@ -185,7 +185,7 @@ onMounted(() => {
 })
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .quick-service-bar {
   background: #fff;
   padding: 15px 25px;

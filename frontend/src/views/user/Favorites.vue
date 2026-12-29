@@ -69,7 +69,7 @@ const handleRemove = (id) => {
 onMounted(loadFavorites)
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .favorites-container {
   padding: 20px;
   

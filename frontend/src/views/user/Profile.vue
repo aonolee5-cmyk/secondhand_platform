@@ -378,7 +378,7 @@ const loadProfile = async () => {
 onMounted(initData)
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .profile-content {
   background: #fff;
   border-radius: 16px;

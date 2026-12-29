@@ -49,11 +49,12 @@ class OrderSerializer(serializers.ModelSerializer):
         return obj.review.id if hasattr(obj, 'review') else None
     
 class ReviewSerializer(serializers.ModelSerializer):
+    buyer_score = serializers.IntegerField(min_value=1, max_value=5, default=5)
     order = serializers.PrimaryKeyRelatedField(queryset=Order.objects.all())
     class Meta:
         model = Review
         fields = '__all__'
-        read_only_fields = ['id', 'create_time']
+        read_only_fields = ['id', 'create_time', 'additional_comment']
 
 class SimpleProductSerializer(serializers.ModelSerializer):
     class Meta:

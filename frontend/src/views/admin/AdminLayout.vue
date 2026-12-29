@@ -147,7 +147,7 @@ onMounted(() => {
 })
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .fade-transform-enter-active,
 .fade-transform-leave-active {
   transition: all 0.3s;

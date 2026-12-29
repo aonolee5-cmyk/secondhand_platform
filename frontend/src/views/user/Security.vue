@@ -192,7 +192,7 @@ onMounted(async () => {
 })
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .security-container { padding: 30px; }
 .security-banner { margin-bottom: 30px; border-radius: 8px; }
 .security-list {

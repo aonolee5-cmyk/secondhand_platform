@@ -120,7 +120,7 @@ const handleDelete = async (id) => {
 onMounted(fetchWords)
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .card-header {
   display: flex;
   justify-content: space-between;

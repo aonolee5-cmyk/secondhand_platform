@@ -20,7 +20,7 @@ class MessageViewSet(viewsets.ReadOnlyModelViewSet):
         ids = sorted([user.id, int(target_id)])
         room_name = f"{ids[0]}_{ids[1]}"
         
-        return Message.objects.filter(room_name=room_name).order_by('timestamp')
+        return Message.objects.filter(room_name=room_name).filter(Q(sender=user) | Q(receiver=user)).order_by('timestamp')
    
     @action(detail=False, methods=['get'])
     def list_recent_contacts(self, request):
@@ -51,5 +51,5 @@ class MessageViewSet(viewsets.ReadOnlyModelViewSet):
         target_id = request.data.get('target_id')
         ids = sorted([request.user.id, int(target_id)])
         room_name = f"{ids[0]}_{ids[1]}"
-        Message.objects.filter(room_name=room_name, receiver=request.user).update(is_read=True)
+        Message.objects.filter(room_name=room_name, sender_id=target_id, receiver=request.user).update(is_read=True)
         return Response({'status': 'ok'})

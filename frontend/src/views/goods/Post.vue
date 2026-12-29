@@ -182,7 +182,7 @@ const onSubmit = async () => {
 }
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .post-container { max-width: 800px; margin: 20px auto; }
 .preview-img { width: 100px; height: 100px; margin-right: 10px; border-radius: 8px; }
 .img-preview-list { margin-bottom: 15px; display: flex; flex-wrap: wrap; gap: 10px; }

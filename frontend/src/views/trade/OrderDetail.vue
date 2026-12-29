@@ -96,7 +96,7 @@ onMounted(() => {
 })
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .order-detail-page { max-width: 900px; margin: 20px auto; padding: 20px; }
 .status-banner { display: flex; align-items: center; gap: 15px; background: #ecf5ff; padding: 20px; border-radius: 8px; margin-bottom: 25px;
   .status-text { .label { font-size: 13px; color: #666; margin: 0; } .value { font-size: 20px; font-weight: bold; color: #409eff; margin: 5px 0 0; } }
